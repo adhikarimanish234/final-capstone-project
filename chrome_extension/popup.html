@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Password Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>Vault</h1>
+        <p>Final Capstone Password Manager</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Connection</h2>
+      <input id="apiBase" type="text" placeholder="API Base URL" value="http://127.0.0.1:5051" />
+      <button id="saveApiBase" class="secondary">Save API URL</button>
+    </div>
+
+    <div class="card">
+      <h2>Master Login</h2>
+      <input id="masterPassword" type="password" placeholder="Enter master password" />
+      <div class="row">
+        <button id="setMaster">Set Master</button>
+        <button id="login">Login</button>
+        <button id="logout" class="danger">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Current Site</h2>
+      <input id="website" type="text" placeholder="Website" />
+      <input id="username" type="text" placeholder="Username / Email" />
+
+      <div class="password-row">
+        <input id="password" type="password" placeholder="Password" />
+        <button id="togglePassword" class="small secondary">Show</button>
+      </div>
+
+      <input id="notes" type="text" placeholder="Notes (optional)" />
+
+      <div class="row">
+        <button id="generatePassword">Generate</button>
+        <button id="checkStrength" class="secondary">Check Strength</button>
+      </div>
+
+      <div id="strengthResult" class="info-box"></div>
+
+      <div class="row">
+        <button id="savePassword">Save Password</button>
+        <button id="autofillCurrent" class="secondary">Autofill</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saved Vault</h2>
+      <input id="searchVault" type="text" placeholder="Search website or username" />
+      <div class="row">
+        <button id="listPasswords">Refresh Vault</button>
+        <button id="exportVault" class="secondary">Export</button>
+      </div>
+      <div id="vaultList" class="vault-list"></div>
+    </div>
+
+    <div id="status" class="status">Ready</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

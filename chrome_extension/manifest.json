@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Final Capstone Password Manager",
+  "version": "2.1",
+  "description": "Secure password manager with Flask backend and autofill support",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:5051/*",
+    "http://localhost:5051/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Final Capstone Password Manager"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

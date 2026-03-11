@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Final Capstone Password Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-body">
+  <div class="landing-wrap">
+    <div class="landing-panel">
+      <div class="brand-badge">Secure Vault</div>
+      <h1>Final Capstone Password Manager</h1>
+      <p class="subtitle">
+        A secure password management platform with encrypted vault storage,
+        password generation, and browser extension integration.
+      </p>
+
+      <div class="card glass-card">
+        <h2>Master Access</h2>
+        <input id="masterPassword" type="password" placeholder="Enter master password">
+        <div class="row">
+          <button id="setMasterBtn">Set Master</button>
+          <button id="loginBtn" class="secondary-btn">Login</button>
+        </div>
+        <div id="status" class="status-box">Ready</div>
+      </div>
+
+      <div class="row">
+        <a class="nav-button" href="/dashboard">Open Dashboard</a>
+        <a class="nav-button alt-btn" href="/vault-page">Open Vault</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

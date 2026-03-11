@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-badge small-badge">Vault</div>
+        <h2>Manager</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/vault-page" class="active-link">Vault</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Encrypted Storage</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Saved Vault</h1>
+          <p class="subtitle">Search and manage saved credentials in your secure password vault.</p>
+        </div>
+      </div>
+
+      <div class="card glass-card">
+        <div class="row">
+          <input id="searchVault" type="text" placeholder="Search website or username">
+          <button id="refreshVaultBtn">Refresh Vault</button>
+        </div>
+      </div>
+
+      <div id="vaultList" class="vault-list large-list"></div>
+      <div id="vaultStatus" class="status-box">Ready</div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

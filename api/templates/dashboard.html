@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-badge small-badge">Vault</div>
+        <h2>Manager</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/">Home</a>
+        <a href="/dashboard" class="active-link">Dashboard</a>
+        <a href="/vault-page">Vault</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Final Capstone Project</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Create, manage, and secure your passwords from one place.</p>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Security</span>
+          <h3>Encrypted Vault</h3>
+          <p>Credentials are protected with Fernet encryption and PBKDF2 hashing.</p>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Generator</span>
+          <h3>Strong Passwords</h3>
+          <p>Create secure random passwords instantly for new accounts.</p>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Access</span>
+          <h3>Browser + Web</h3>
+          <p>Use the system through both a website dashboard and browser extension.</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card glass-card">
+          <h2>Add Password</h2>
+          <input id="website" type="text" placeholder="Website">
+          <input id="username" type="text" placeholder="Username / Email">
+          <input id="password" type="password" placeholder="Password">
+          <input id="notes" type="text" placeholder="Notes (optional)">
+
+          <div class="row">
+            <button id="generatePasswordBtn">Generate Password</button>
+            <button id="savePasswordBtn" class="secondary-btn">Save Password</button>
+          </div>
+        </div>
+
+        <div class="card glass-card">
+          <h2>Password Strength</h2>
+
+          <div class="password-box">
+            <input id="strengthPassword" type="password" placeholder="Type password to check">
+            <button id="togglePassword" class="eye-btn" type="button">👁</button>
+          </div>
+
+          <div class="strength-bar">
+            <div id="strengthFill"></div>
+          </div>
+
+          <div class="row">
+            <button id="checkStrengthBtn">Rule-Based Check</button>
+            <button id="checkMlStrengthBtn" class="secondary-btn">ML Check</button>
+          </div>
+
+          <div id="strengthResult" class="info-box">No rule-based result yet.</div>
+          <div id="mlStrengthResult" class="info-box">No ML result yet.</div>
+        </div>
+
+        <div class="card glass-card">
+          <h2>Session & Access</h2>
+          <input id="dashboardMasterPassword" type="password" placeholder="Master password for secure actions">
+          <button id="logoutBtn" class="danger-btn">Logout</button>
+          <div id="dashboardStatus" class="status-box">Ready</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
